@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-11-30",
   "items": [
     {
       "date": "2026-10-28",
@@ -135,16 +135,48 @@
     {
       "date": "2026-11-30",
       "text": "经产省公布生产动态统计 2026 年 10 月速报",
-      "status": "confirmed",
-      "note": "08:50 日本时间",
+      "status": "published",
+      "note": "08:50 日本时间。陶瓷电容数量 107,820,103 千个，金额 76,719 百万日元",
       "links": [
         {
-          "name": "e-Stat 公布预定",
-          "url": "https://www.e-stat.go.jp/release-calendar/detail/00550200/202611300850"
+          "name": "经产省统计表一览",
+          "url": "https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/08_seidou.html"
         },
+        {
+          "name": "10 月速报 Excel",
+          "url": "https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/resourceData/08_seidou/sokuho/h2daa202610s.xlsx"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "text": "国巨、华新科、禾伸堂申报 11 月营收的截止日",
+      "status": "tentative",
+      "note": "预计。证交所规定每月十日前申报上月份营业收入。115 年休市日期里 12 月只有 12 月 25 日行宪纪念日，12 月 10 日不在休市表。11 月营收数字未发布",
+      "links": [
+        {
+          "name": "证交所申报事项",
+          "url": "https://twse-regulation.twse.com.tw/m/LawContent.aspx?FID=FL007250"
+        },
+        {
+          "name": "2026 年休市日期",
+          "url": "https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=html&date=20260101"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "text": "经产省公布生产动态统计 2026 年 10 月确报",
+      "status": "tentative",
+      "note": "预计。统计公布日程把生产动态统计确报的下次公布日写在 12 月 14 日，这一栏没有写时刻，也没有再标月份。10 月确报数字未发布",
+      "links": [
         {
           "name": "经产省统计公布日程",
           "url": "https://www.meti.go.jp/statistics/toppage/kohyo.html"
+        },
+        {
+          "name": "经产省统计表一览",
+          "url": "https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/08_seidou.html"
         }
       ]
     }
