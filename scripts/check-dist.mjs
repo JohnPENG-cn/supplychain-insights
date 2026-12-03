@@ -110,6 +110,7 @@ const pages = [
   'columns/passive-cycle/twenty-years.html',
   'columns/shipping-cycle/index.html',
   'columns/shipping-cycle/twenty-years.html',
+  'columns/semi-turning/capital-cycle.html',
   'columns/sunspots-soy/index.html',
   'columns/sunspots-soy/sunspots-vs-yield.html',
   'columns/enso-soy/index.html',
@@ -298,6 +299,7 @@ for (const path of [
   'columns/cycle/',
   'columns/passive-cycle/twenty-years.html',
   'columns/shipping-cycle/twenty-years.html',
+  'columns/semi-turning/capital-cycle.html',
   'dashboard/shipping/',
   'dashboard/soy/'
 ]) {
@@ -1117,6 +1119,48 @@ for (const img of [
 }
 if (!read('columns/cycle/index.html').includes('/columns/semi-cycle/twenty-years')) {
   console.error('周期专栏目录没有链到半导体那一篇')
+  process.exit(1)
+}
+if (!read('columns/cycle/index.html').includes('/columns/semi-turning/capital-cycle')) {
+  console.error('周期专栏目录没有链到拐点与资本周期这一篇')
+  process.exit(1)
+}
+const turningArticle = articleOf('columns/semi-turning/capital-cycle.html')
+for (const text of [
+  '第 4 期',
+  '不构成投资建议',
+  '判断',
+  '事实',
+  '未知',
+  '自算',
+  '259.4',
+  '1.31',
+  '2.05',
+  '/columns/semi-cycle/twenty-years',
+  'english.motir.go.kr/eng/article/EATCLdfa319ada/2773/view',
+  'callout-fact',
+  'callout-judgment',
+  'callout-unknown',
+  'chart_t2_foundry_xcorr',
+  'chart1_leadlag_bar',
+  'chart2_korea_vs_sox',
+  'chart3_backtest_equity_dd',
+  'chart5_cycle_clock',
+  'chart_cc1_capexda_vs_fwd3y',
+  'chart_cc2_buckets',
+  'chart_cc3_current_vs_history'
+]) {
+  if (!turningArticle.includes(text)) {
+    console.error(`半导体拐点与资本周期这一篇缺少：${text}`)
+    process.exit(1)
+  }
+}
+if (turningArticle.includes('现场观察')) {
+  console.error('半导体拐点与资本周期这一篇不该有现场观察')
+  process.exit(1)
+}
+if (/DRAM|NAND|DRAMeXchange|合约价环比/.test(turningArticle)) {
+  console.error('半导体拐点与资本周期这一篇混入了存储合约价或现货价')
   process.exit(1)
 }
 if (!read('columns/semi-cycle/index.html').includes('/columns/cycle/')) {
