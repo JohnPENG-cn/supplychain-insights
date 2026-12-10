@@ -98,7 +98,8 @@ const briefs = [
   { text: 'T玻璃：底座里那块布', link: '/briefs/tglass' },
   { text: '覆铜板：扩产潮和 2028', link: '/briefs/ccl' },
   { text: '猪周期：底部和 2027', link: '/briefs/hog' },
-  { text: '锂周期：下行中段', link: '/briefs/lithium' }
+  { text: '锂周期：下行中段', link: '/briefs/lithium' },
+  { text: '存储：刹车灯闪了', link: '/briefs/mem-brake' }
 ]
 
 const cycleColumn = [
