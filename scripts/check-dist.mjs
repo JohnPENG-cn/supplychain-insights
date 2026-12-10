@@ -91,6 +91,7 @@ const pages = [
   'briefs/ccl.html',
   'briefs/hog.html',
   'briefs/lithium.html',
+  'briefs/mem-brake.html',
   'columns/company-lens/index.html',
   'columns/company-lens/micron-fy26q4.html',
   'columns/company-lens/ti-2026q3.html',
@@ -287,6 +288,10 @@ if (!sitemap.includes('https://johnpeng-cn.github.io/supplychain-insights/briefs
   console.error('站点地图没有锂周期这篇')
   process.exit(1)
 }
+if (!sitemap.includes('https://johnpeng-cn.github.io/supplychain-insights/briefs/mem-brake')) {
+  console.error('站点地图没有存储刹车灯这篇')
+  process.exit(1)
+}
 if (!sitemap.includes('https://johnpeng-cn.github.io/supplychain-insights/categories/plastics/')) {
   console.error('站点地图没有塑料章节')
   process.exit(1)
@@ -329,15 +334,20 @@ for (const text of [
   '更新 2026-11-08',
   '更新 2026-11-26',
   '更新 2026-11-27',
+  '更新 2026-12-10',
   '光纤涨了5倍，2028年最危险的是中国普通光纤',
   '全世界都在抢着给 AI 做电路板底料，2028 年会不会做多了？',
   '猪价跌到 11 年最低，猪周期到底了吗？',
   '锂价半年跌了六成，锂周期走到哪一步了？',
+  '存储的刹车灯闪了：闪存先松，内存后松，第一个信号已经出现在营收里',
   '音频约 12:44',
   '音频约 7:33',
   '音频约 8:18',
   '音频约 10:51',
   '音频约 10:58',
+  '音频约 6:28',
+  '韩国芯片出口仍在创纪录、内存合约价仍在涨，但闪存先松了：研究机构下调四季度涨幅预测并预计明年一季度转跌，台湾群联、旺宏11月营收今年首次环比下降。只有一个月数据，不是拐点。',
+  '存储：刹车灯闪了',
   '用半导体周期的方法给猪周期量体温：猪价在底部磨底，明确拐点大约在 2027 年下半年（推断）；期货 16 次里 14 次猜高，股票比猪价早动五个月。',
   '用半导体周期的方法给锂周期量体温：锂价半年跌了约六成，处在下行中段（判断）；价格已压在买矿冶炼的成本线附近；利润和锂价同一个季度见顶，股价几乎同步。',
   '按半导体周期的方法看，这个行业在“过热”的前半段、还没掉头。',
@@ -349,7 +359,7 @@ for (const text of [
     process.exit(1)
   }
 }
-for (const href of ['/briefs/inp.html', '/briefs/fiber.html', '/briefs/tglass.html', '/briefs/ccl.html', '/briefs/hog.html', '/briefs/lithium.html']) {
+for (const href of ['/briefs/inp.html', '/briefs/fiber.html', '/briefs/tglass.html', '/briefs/ccl.html', '/briefs/hog.html', '/briefs/lithium.html', '/briefs/mem-brake.html']) {
   if (!briefIndex.includes(href)) {
     console.error(`情报栏目首页没有链到 ${href}`)
     process.exit(1)
@@ -643,8 +653,73 @@ for (const img of [
     process.exit(1)
   }
 }
+const memBrake = read('briefs/mem-brake.html')
+if (!memBrake.includes('<audio') || !memBrake.includes('controls') || !memBrake.includes('preload="metadata"')) {
+  console.error('briefs/mem-brake.html 的音频播放器不完整')
+  process.exit(1)
+}
+if (!memBrake.includes('/supplychain-insights/audio/mem-brake.mp3')) {
+  console.error('briefs/mem-brake.html 的音频路径没有带上基础路径')
+  process.exit(1)
+}
+if (!memBrake.includes('听这篇（约6:28）')) {
+  console.error('briefs/mem-brake.html 的音频时长说明不对')
+  process.exit(1)
+}
+for (const leak of ['/workspace', '/home', 'data_pack', '.py', 'script.txt', 'segs', 'scorecard.md', 'raw/']) {
+  if (memBrake.includes(leak)) {
+    console.error(`briefs/mem-brake.html 还留着本地路径字样：${leak}`)
+    process.exit(1)
+  }
+}
+if (!memBrake.includes('不构成投资建议') || !memBrake.includes('首发2026-12-10') || !memBrake.includes('更新2026-12-10') || !memBrake.includes('未核实清单')) {
+  console.error('briefs/mem-brake.html 缺少免责声明、首发日期、更新日期或未核实说明')
+  process.exit(1)
+}
+if (!memBrake.includes('存储的刹车灯闪了：闪存先松，内存后松，第一个信号已经出现在营收里')) {
+  console.error('briefs/mem-brake.html 标题不对')
+  process.exit(1)
+}
+if (!memBrake.includes('司机里有人松了油门')) {
+  console.error('briefs/mem-brake.html 缺少导语')
+  process.exit(1)
+}
+if (!memBrake.includes('一、先打个比方：车速、油门和刹车') || !memBrake.includes('十二、事实、推断、判断、未核实')) {
+  console.error('briefs/mem-brake.html 缺少关键标题')
+  process.exit(1)
+}
+if (!memBrake.includes('629.8') || !memBrake.includes('<table') || !memBrake.includes('本文不写存储产品的价格数字')) {
+  console.error('briefs/mem-brake.html 缺少原稿数字、表格或价格口径')
+  process.exit(1)
+}
+if (!memBrake.includes('href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view"')) {
+  console.error('存储刹车灯页脚注链接不可点，或把标点吃进了链接')
+  process.exit(1)
+}
+if (memBrake.includes('%EF%BC%88')) {
+  console.error('存储刹车灯页脚注链接把中文括号吃进去了')
+  process.exit(1)
+}
+const memBrakeAudio = resolve(dist, 'audio/mem-brake.mp3')
+if (!existsSync(memBrakeAudio) || statSync(memBrakeAudio).size < 100000) {
+  console.error('音频文件缺失或过小：audio/mem-brake.mp3')
+  process.exit(1)
+}
+const memBrakeImg = 'briefs/mem-brake/tw-memory-nov-mom.png'
+if (!existsSync(resolve(dist, memBrakeImg))) {
+  console.error(`存储刹车灯缺图：${memBrakeImg}`)
+  process.exit(1)
+}
+if (!memBrake.includes(`/supplychain-insights/${memBrakeImg}`)) {
+  console.error(`存储刹车灯页没有引用图片：${memBrakeImg}`)
+  process.exit(1)
+}
 if (!read('categories/electronics/parts/memory.html').includes('/briefs/tglass')) {
   console.error('存储页没有链到 T 玻璃')
+  process.exit(1)
+}
+if (!read('categories/electronics/parts/memory.html').includes('/briefs/mem-brake')) {
+  console.error('存储页没有链到刹车灯这篇')
   process.exit(1)
 }
 if (!read('categories/electronics/cases/hbm-ddr.html').includes('/briefs/tglass')) {
