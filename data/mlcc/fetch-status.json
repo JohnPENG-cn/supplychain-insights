@@ -1,6 +1,6 @@
 {
   "lastRun": {
-    "date": "2026-11-20",
+    "date": "2026-11-30",
     "sources": [
       "meti"
     ]
@@ -16,10 +16,10 @@
   },
   "meti": {
     "ok": true,
-    "fetchedAt": "2026-11-20",
-    "lastAttemptAt": "2026-11-20",
-    "dataThrough": "2026-09",
-    "staleAfter": "2027-01-09",
+    "fetchedAt": "2026-11-30",
+    "lastAttemptAt": "2026-11-30",
+    "dataThrough": "2026-10",
+    "staleAfter": "2027-01-19",
     "staleAfterDays": 50,
     "error": null
   }
