@@ -1,16 +1,16 @@
 {
   "lastRun": {
-    "date": "2026-11-30",
+    "date": "2026-12-11",
     "sources": [
-      "meti"
+      "twse"
     ]
   },
   "twse": {
     "ok": true,
-    "fetchedAt": "2026-11-15",
-    "lastAttemptAt": "2026-11-15",
+    "fetchedAt": "2026-12-11",
+    "lastAttemptAt": "2026-12-11",
     "dataThrough": "2026-10",
-    "staleAfter": "2026-12-30",
+    "staleAfter": "2027-01-25",
     "staleAfterDays": 45,
     "error": null
   },
