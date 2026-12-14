@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-14",
   "items": [
     {
       "date": "2026-10-28",
@@ -151,9 +151,13 @@
     {
       "date": "2026-12-10",
       "text": "国巨、华新科、禾伸堂申报 11 月营收的截止日",
-      "status": "tentative",
-      "note": "预计。证交所规定每月十日前申报上月份营业收入。115 年休市日期里 12 月只有 12 月 25 日行宪纪念日，12 月 10 日不在休市表。11 月营收数字未发布",
+      "status": "published",
+      "note": "截止日已过，OpenAPI 已换到 2026-11，出表日期 2026-12-13。国巨 180.31 亿元新台币，月增 2.46%，年增 47.01%；华新科 46.98 亿元，月增 5.10%，年增 54.25%；禾伸堂 14.34 亿元，月增 0.15%，年增 29.40%",
       "links": [
+        {
+          "name": "证交所 OpenAPI 上市公司每月营收",
+          "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+        },
         {
           "name": "证交所申报事项",
           "url": "https://twse-regulation.twse.com.tw/m/LawContent.aspx?FID=FL007250"
