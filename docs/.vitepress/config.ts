@@ -107,7 +107,8 @@ const cycleColumn = [
   { text: '半导体：库存大约四年一轮', link: '/columns/semi-cycle/twenty-years' },
   { text: '被动元件：谷底大约三年半一轮', link: '/columns/passive-cycle/twenty-years' },
   { text: '航运：三组各算各的', link: '/columns/shipping-cycle/twenty-years' },
-  { text: '半导体：拐点与资本周期', link: '/columns/semi-turning/capital-cycle' }
+  { text: '半导体：拐点与资本周期', link: '/columns/semi-turning/capital-cycle' },
+  { text: '存储：谷底三年多一轮', link: '/columns/mem-cycle/twenty-years' }
 ]
 
 const sunspotsSoy = [
