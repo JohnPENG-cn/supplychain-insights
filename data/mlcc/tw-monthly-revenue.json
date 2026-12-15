@@ -300,29 +300,35 @@
       "2492": 4470082,
       "3026": 1431792,
       "month": "2026-10"
+    },
+    {
+      "2327": 18030797,
+      "2492": 4698085,
+      "3026": 1433963,
+      "month": "2026-11"
     }
   ],
   "latestFiling": {
-    "month": "2026-10",
-    "publishedAt": "2026-11-17",
+    "month": "2026-11",
+    "publishedAt": "2026-12-14",
     "sourceUrl": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
     "rows": {
       "2327": {
-        "reportedYearAgo": 11352460,
-        "reportedYoYPercent": 55.01,
-        "reportedMomPercent": 3.1,
-        "remark": "主要係因客戶需求強勁"
+        "reportedYearAgo": 12264829,
+        "reportedYoYPercent": 47.01,
+        "reportedMomPercent": 2.46,
+        "remark": ""
       },
       "2492": {
-        "reportedYearAgo": 2845172,
-        "reportedYoYPercent": 57.11,
-        "reportedMomPercent": -8.57,
-        "remark": "受AI/資料中心及汽車電子等應用需求強勁，產品組合與定價持續優化，營收較去年同期/累計成長。"
+        "reportedYearAgo": 3045857,
+        "reportedYoYPercent": 54.25,
+        "reportedMomPercent": 5.1,
+        "remark": "受惠於AI相關應用需求強勁，尤其是AI伺服器需求成長。"
       },
       "3026": {
-        "reportedYearAgo": 1073704,
-        "reportedYoYPercent": 33.35,
-        "reportedMomPercent": -10.39,
+        "reportedYearAgo": 1108190,
+        "reportedYoYPercent": 29.4,
+        "reportedMomPercent": 0.15,
         "remark": ""
       }
     }
