@@ -112,6 +112,8 @@ const pages = [
   'columns/shipping-cycle/index.html',
   'columns/shipping-cycle/twenty-years.html',
   'columns/semi-turning/capital-cycle.html',
+  'columns/mem-cycle/index.html',
+  'columns/mem-cycle/twenty-years.html',
   'columns/sunspots-soy/index.html',
   'columns/sunspots-soy/sunspots-vs-yield.html',
   'columns/enso-soy/index.html',
@@ -305,6 +307,7 @@ for (const path of [
   'columns/passive-cycle/twenty-years.html',
   'columns/shipping-cycle/twenty-years.html',
   'columns/semi-turning/capital-cycle.html',
+  'columns/mem-cycle/twenty-years.html',
   'dashboard/shipping/',
   'dashboard/soy/'
 ]) {
@@ -1236,6 +1239,40 @@ if (turningArticle.includes('现场观察')) {
 }
 if (/DRAM|NAND|DRAMeXchange|合约价环比/.test(turningArticle)) {
   console.error('半导体拐点与资本周期这一篇混入了存储合约价或现货价')
+  process.exit(1)
+}
+if (!read('columns/cycle/index.html').includes('/columns/mem-cycle/twenty-years')) {
+  console.error('周期专栏目录没有链到存储这一篇')
+  process.exit(1)
+}
+const memArticle = articleOf('columns/mem-cycle/twenty-years.html')
+for (const text of [
+  '第 5 期',
+  '不构成投资建议',
+  '自算',
+  '茂德',
+  '华亚科',
+  '629.8',
+  '/columns/semi-cycle/twenty-years',
+  'motir.go.kr/kor/article/ATCL8764a1224/155119266/view',
+  'callout-fact',
+  'callout-judgment',
+  'callout-unknown',
+  'mem-revenue-yoy',
+  'mem-vs-semis-yoy',
+  'mem-stock-vs-margin',
+  'mem-margins',
+  'mem-inventory-days',
+  'mem-capex',
+  'hyperscaler-capex-ocf'
+]) {
+  if (!memArticle.includes(text)) {
+    console.error('存储周期这一篇缺少：' + text)
+    process.exit(1)
+  }
+}
+if (/DRAMeXchange|TrendForce|集邦|inSpectrum|(合约价|现货价)[^。]{0,12}\d/.test(memArticle)) {
+  console.error('存储周期这一篇混入了存储合约价或现货价')
   process.exit(1)
 }
 if (!read('columns/semi-cycle/index.html').includes('/columns/cycle/')) {
