@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-17",
   "items": [
     {
       "date": "2026-10-28",
@@ -151,9 +151,13 @@
     {
       "date": "2026-12-10",
       "text": "国巨、华新科、禾伸堂申报 11 月营收的截止日",
-      "status": "tentative",
-      "note": "预计。证交所规定每月十日前申报上月份营业收入。115 年休市日期里 12 月只有 12 月 25 日行宪纪念日，12 月 10 日不在休市表。11 月营收数字未发布",
+      "status": "published",
+      "note": "截止日已过，OpenAPI 已换到 2026-11，出表日期 2026-12-14。国巨 180.31 亿元新台币，月增 2.46%，年增 47.01%；华新科 46.98 亿元，月增 5.10%，年增 54.25%；禾伸堂 14.34 亿元，月增 0.15%，年增 29.40%",
       "links": [
+        {
+          "name": "证交所 OpenAPI 上市公司每月营收",
+          "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+        },
         {
           "name": "证交所申报事项",
           "url": "https://twse-regulation.twse.com.tw/m/LawContent.aspx?FID=FL007250"
@@ -167,8 +171,8 @@
     {
       "date": "2026-12-14",
       "text": "经产省公布生产动态统计 2026 年 10 月确报",
-      "status": "tentative",
-      "note": "预计。统计公布日程把生产动态统计确报的下次公布日写在 12 月 14 日，这一栏没有写时刻，也没有再标月份。10 月确报数字未发布",
+      "status": "published",
+      "note": "13:30 日本时间。陶瓷电容数量 107,820,103 千个，金额 76,719 百万日元，与速报相同",
       "links": [
         {
           "name": "经产省统计公布日程",
@@ -177,6 +181,34 @@
         {
           "name": "经产省统计表一览",
           "url": "https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/08_seidou.html"
+        },
+        {
+          "name": "10 月确报 Excel",
+          "url": "https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/resourceData/08_seidou/kakuho/2026/h2daa202610_jikei.xlsx"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "text": "经产省公布生产动态统计 2026 年 11 月速报",
+      "status": "tentative",
+      "note": "预计。08:50 日本时间。统计公布日程把生产动态统计速报的下次公布日写在 12 月 28 日，对应 2026 年 11 月分",
+      "links": [
+        {
+          "name": "经产省统计公布日程",
+          "url": "https://www.meti.go.jp/statistics/toppage/kohyo.html"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-02",
+      "text": "村田公布 2027年3月期第3四半期決算",
+      "status": "tentative",
+      "note": "预计。14:00 日本时间。IR 日历写的是 2027年2月2日 14時00分（予定）",
+      "links": [
+        {
+          "name": "村田 IR 日历",
+          "url": "https://corporate.murata.com/ja-jp/ir/calendar"
         }
       ]
     }
