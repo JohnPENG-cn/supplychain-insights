@@ -119,6 +119,8 @@ const pages = [
   'columns/sunspots-soy/sunspots-vs-yield.html',
   'columns/enso-soy/index.html',
   'columns/enso-soy/enso-vs-soy.html',
+  'columns/alt-data/index.html',
+  'columns/alt-data/us-dc-terafab-physical-check.html',
   'data/electronics/series.json',
   'sitemap.xml'
 ]
@@ -313,6 +315,8 @@ for (const path of [
   'columns/shipping-cycle/twenty-years.html',
   'columns/semi-turning/capital-cycle.html',
   'columns/mem-cycle/twenty-years.html',
+  'columns/alt-data/',
+  'columns/alt-data/us-dc-terafab-physical-check.html',
   'dashboard/shipping/',
   'dashboard/soy/'
 ]) {
@@ -1226,6 +1230,10 @@ if (!read('index.html').includes('大豆周期信号')) {
   console.error('首页没有大豆周期信号')
   process.exit(1)
 }
+if (!read('index.html').includes('/columns/alt-data/')) {
+  console.error('首页没有链到另类数据分析')
+  process.exit(1)
+}
 for (const img of ['dashboard/soy/us-stu-price.png', 'dashboard/soy/oni.png', 'dashboard/soy/annual.csv']) {
   if (!existsSync(resolve(dist, img))) {
     console.error(`大豆看板缺文件：${img}`)
@@ -1440,6 +1448,60 @@ for (const asset of [
 ]) {
   if (!existsSync(resolve(dist, asset))) {
     console.error(`厄尔尼诺专栏缺文件：${asset}`)
+    process.exit(1)
+  }
+}
+
+const altDataArticle = articleOf('columns/alt-data/us-dc-terafab-physical-check.html')
+for (const text of [
+  '壳子在加速，电还没跟上',
+  '判断',
+  '未知',
+  '自算',
+  '105,186',
+  '70.41%',
+  '952.6',
+  'TXR1535YT',
+  '/supplychain-insights/columns/alt-data/chart1_c30_dc_vs_power.png',
+  '/supplychain-insights/columns/alt-data/chart2_eia_commercial_yoy.png',
+  '/supplychain-insights/columns/alt-data/chart3_ppi_transformers_switchgear.png',
+  '/supplychain-insights/columns/alt-data/terafab_gibbons_creek_full_2026.webp',
+  '/supplychain-insights/columns/alt-data/terafab_giga_texas_2026.webp',
+  'https://www.census.gov/construction/c30/historical_data.html',
+  'https://www.eia.gov/electricity/monthly/'
+]) {
+  if (!altDataArticle.includes(text)) {
+    console.error(`另类数据分析第 1 期缺少：${text}`)
+    process.exit(1)
+  }
+}
+if (/DRAM|NAND|DRAMeXchange/.test(altDataArticle)) {
+  console.error('另类数据分析第 1 期混入了存储行情')
+  process.exit(1)
+}
+if (altDataArticle.includes('现场观察')) {
+  console.error('另类数据分析第 1 期不该有现场观察')
+  process.exit(1)
+}
+if (!read('columns/alt-data/index.html').includes('/columns/alt-data/us-dc-terafab-physical-check')) {
+  console.error('另类数据分析栏目目录没有链到正文')
+  process.exit(1)
+}
+for (const asset of [
+  'columns/alt-data/census_c30_monthly_saar.csv',
+  'columns/alt-data/eia_commercial_sales_ytd_sep2026.csv',
+  'columns/alt-data/fred_ppi_transformers.csv',
+  'columns/alt-data/fred_ppi_switchgear.csv',
+  'columns/alt-data/chart1_c30_dc_vs_power.png',
+  'columns/alt-data/chart2_eia_commercial_yoy.png',
+  'columns/alt-data/chart3_ppi_transformers_switchgear.png',
+  'columns/alt-data/terafab_gibbons_creek_full_2026.webp',
+  'columns/alt-data/terafab_giga_texas_2026.webp',
+  'columns/alt-data/gibbons_creek_stats.json',
+  'columns/alt-data/satellite_metadata.json'
+]) {
+  if (!existsSync(resolve(dist, asset))) {
+    console.error(`另类数据分析专栏缺文件：${asset}`)
     process.exit(1)
   }
 }
