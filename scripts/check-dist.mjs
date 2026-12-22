@@ -121,6 +121,7 @@ const pages = [
   'columns/enso-soy/enso-vs-soy.html',
   'columns/alt-data/index.html',
   'columns/alt-data/us-dc-terafab-physical-check.html',
+  'columns/alt-data/optical-pcb-ai-demand-check.html',
   'data/electronics/series.json',
   'sitemap.xml'
 ]
@@ -317,6 +318,7 @@ for (const path of [
   'columns/mem-cycle/twenty-years.html',
   'columns/alt-data/',
   'columns/alt-data/us-dc-terafab-physical-check.html',
+  'columns/alt-data/optical-pcb-ai-demand-check.html',
   'dashboard/shipping/',
   'dashboard/soy/'
 ]) {
@@ -1487,6 +1489,47 @@ if (!read('columns/alt-data/index.html').includes('/columns/alt-data/us-dc-teraf
   console.error('另类数据分析栏目目录没有链到正文')
   process.exit(1)
 }
+if (!read('columns/alt-data/index.html').includes('/columns/alt-data/optical-pcb-ai-demand-check')) {
+  console.error('另类数据分析栏目目录没有链到第 2 期')
+  process.exit(1)
+}
+if (!read('index.html').includes('/columns/alt-data/optical-pcb-ai-demand-check')) {
+  console.error('首页没有链到另类数据分析第 2 期')
+  process.exit(1)
+}
+const altDataIssue2 = articleOf('columns/alt-data/optical-pcb-ai-demand-check.html')
+for (const text of [
+  '拉货没见顶，瓶颈在上游',
+  '判断',
+  '未知',
+  '自算',
+  '1,012.3',
+  '32.4%',
+  '7.1%',
+  '533.06',
+  '226.1%',
+  '301.1',
+  '/supplychain-insights/columns/alt-data/chart1_us_851762_migration.png',
+  '/supplychain-insights/columns/alt-data/chart2_us_853400_pcb_contrast.png',
+  '/supplychain-insights/columns/alt-data/chart3_tw_revenue_segments.png',
+  '/supplychain-insights/columns/alt-data/chart4_ppi_bottleneck.png',
+  'https://comtradeplus.un.org/',
+  'https://mops.twse.com.tw/',
+  'https://fred.stlouisfed.org/series/PCU334418334418'
+]) {
+  if (!altDataIssue2.includes(text)) {
+    console.error(`另类数据分析第 2 期缺少：${text}`)
+    process.exit(1)
+  }
+}
+if (/DRAM|NAND|DRAMeXchange/.test(altDataIssue2)) {
+  console.error('另类数据分析第 2 期混入了存储行情')
+  process.exit(1)
+}
+if (altDataIssue2.includes('现场观察')) {
+  console.error('另类数据分析第 2 期不该有现场观察')
+  process.exit(1)
+}
 for (const asset of [
   'columns/alt-data/census_c30_monthly_saar.csv',
   'columns/alt-data/eia_commercial_sales_ytd_sep2026.csv',
@@ -1498,7 +1541,15 @@ for (const asset of [
   'columns/alt-data/terafab_gibbons_creek_full_2026.webp',
   'columns/alt-data/terafab_giga_texas_2026.webp',
   'columns/alt-data/gibbons_creek_stats.json',
-  'columns/alt-data/satellite_metadata.json'
+  'columns/alt-data/satellite_metadata.json',
+  'columns/alt-data/chart1_us_851762_migration.png',
+  'columns/alt-data/chart2_us_853400_pcb_contrast.png',
+  'columns/alt-data/chart3_tw_revenue_segments.png',
+  'columns/alt-data/chart4_ppi_bottleneck.png',
+  'columns/alt-data/us_imports_851762_monthly.csv',
+  'columns/alt-data/us_imports_853400_monthly.csv',
+  'columns/alt-data/us_imports_854149_monthly.csv',
+  'columns/alt-data/tw_supplychain_monthly_revenue.csv'
 ]) {
   if (!existsSync(resolve(dist, asset))) {
     console.error(`另类数据分析专栏缺文件：${asset}`)

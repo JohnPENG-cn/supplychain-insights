@@ -124,7 +124,8 @@ const ensoSoy = [
 
 const altData = [
   { text: '这一栏写什么', link: '/columns/alt-data/' },
-  { text: '数据中心和 Terafab：壳子与电', link: '/columns/alt-data/us-dc-terafab-physical-check' }
+  { text: '数据中心和 Terafab：壳子与电', link: '/columns/alt-data/us-dc-terafab-physical-check' },
+  { text: '光模块和 PCB：拉货与上游瓶颈', link: '/columns/alt-data/optical-pcb-ai-demand-check' }
 ]
 
 const companyLens = [
