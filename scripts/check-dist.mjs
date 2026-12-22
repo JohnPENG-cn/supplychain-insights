@@ -92,6 +92,7 @@ const pages = [
   'briefs/hog.html',
   'briefs/lithium.html',
   'briefs/mem-brake.html',
+  'briefs/texas-180gw.html',
   'columns/company-lens/index.html',
   'columns/company-lens/micron-fy26q4.html',
   'columns/company-lens/ti-2026q3.html',
@@ -294,6 +295,10 @@ if (!sitemap.includes('https://johnpeng-cn.github.io/supplychain-insights/briefs
   console.error('站点地图没有存储刹车灯这篇')
   process.exit(1)
 }
+if (!sitemap.includes('https://johnpeng-cn.github.io/supplychain-insights/briefs/texas-180gw')) {
+  console.error('站点地图没有德州 180GW 这篇')
+  process.exit(1)
+}
 if (!sitemap.includes('https://johnpeng-cn.github.io/supplychain-insights/categories/plastics/')) {
   console.error('站点地图没有塑料章节')
   process.exit(1)
@@ -338,19 +343,24 @@ for (const text of [
   '更新 2026-11-26',
   '更新 2026-11-27',
   '更新 2026-12-10',
+  '更新 2026-12-21',
   '光纤涨了5倍，2028年最危险的是中国普通光纤',
   '全世界都在抢着给 AI 做电路板底料，2028 年会不会做多了？',
   '猪价跌到 11 年最低，猪周期到底了吗？',
   '锂价半年跌了六成，锂周期走到哪一步了？',
   '存储的刹车灯闪了：闪存先松，内存后松，第一个信号已经出现在营收里',
+  '解冻只开了一半门：德州 180GW 过关项目里，只有 72.8GW 基础负荷能恢复通电',
   '音频约 12:44',
   '音频约 7:33',
   '音频约 8:18',
   '音频约 10:51',
   '音频约 10:58',
   '音频约 6:28',
+  '音频约 7:46',
   '韩国芯片出口仍在创纪录、内存合约价仍在涨，但闪存先松了：研究机构下调四季度涨幅预测并预计明年一季度转跌，台湾群联、旺宏11月营收今年首次环比下降。只有一个月数据，不是拐点。',
+  'ERCOT 12 月 18 日恢复处理批准通电，但只对第零批基础负荷 72.8GW；研究负荷 107.3GW 要等到 2027 年 10 月。已经获批通电的大负荷连续四个月停在 9,456MW。',
   '存储：刹车灯闪了',
+  '德州：180GW 只开一半门',
   '用半导体周期的方法给猪周期量体温：猪价在底部磨底，明确拐点大约在 2027 年下半年（推断）；期货 16 次里 14 次猜高，股票比猪价早动五个月。',
   '用半导体周期的方法给锂周期量体温：锂价半年跌了约六成，处在下行中段（判断）；价格已压在买矿冶炼的成本线附近；利润和锂价同一个季度见顶，股价几乎同步。',
   '按半导体周期的方法看，这个行业在“过热”的前半段、还没掉头。',
@@ -362,7 +372,7 @@ for (const text of [
     process.exit(1)
   }
 }
-for (const href of ['/briefs/inp.html', '/briefs/fiber.html', '/briefs/tglass.html', '/briefs/ccl.html', '/briefs/hog.html', '/briefs/lithium.html', '/briefs/mem-brake.html']) {
+for (const href of ['/briefs/inp.html', '/briefs/fiber.html', '/briefs/tglass.html', '/briefs/ccl.html', '/briefs/hog.html', '/briefs/lithium.html', '/briefs/mem-brake.html', '/briefs/texas-180gw.html']) {
   if (!briefIndex.includes(href)) {
     console.error(`情报栏目首页没有链到 ${href}`)
     process.exit(1)
@@ -715,6 +725,64 @@ if (!existsSync(resolve(dist, memBrakeImg))) {
 }
 if (!memBrake.includes(`/supplychain-insights/${memBrakeImg}`)) {
   console.error(`存储刹车灯页没有引用图片：${memBrakeImg}`)
+  process.exit(1)
+}
+const texas = read('briefs/texas-180gw.html')
+if (!texas.includes('<audio') || !texas.includes('controls') || !texas.includes('preload="metadata"')) {
+  console.error('briefs/texas-180gw.html 的音频播放器不完整')
+  process.exit(1)
+}
+if (!texas.includes('/supplychain-insights/audio/texas-180gw.mp3')) {
+  console.error('briefs/texas-180gw.html 的音频路径没有带上基础路径')
+  process.exit(1)
+}
+if (!texas.includes('听这篇（约7:46）')) {
+  console.error('briefs/texas-180gw.html 的音频时长说明不对')
+  process.exit(1)
+}
+for (const leak of ['/workspace', '/home', 'data_pack', '.py', 'script.txt', 'segs', 'scorecard.md', 'raw/']) {
+  if (texas.includes(leak)) {
+    console.error(`briefs/texas-180gw.html 还留着本地路径字样：${leak}`)
+    process.exit(1)
+  }
+}
+if (!texas.includes('不构成投资建议') || !texas.includes('首发2026-12-21') || !texas.includes('更新2026-12-21') || !texas.includes('未核实清单') || !texas.includes('本文仅作产业链分析，不构成投资建议')) {
+  console.error('briefs/texas-180gw.html 缺少免责声明、首发日期、更新日期或未核实说明')
+  process.exit(1)
+}
+if (!texas.includes('解冻只开了一半门：德州 180GW 过关项目里，只有 72.8GW 基础负荷能恢复通电')) {
+  console.error('briefs/texas-180gw.html 标题不对')
+  process.exit(1)
+}
+for (const heading of ['先说结论', '一、先把几个词讲清楚', '八、这篇可能错在哪，接下来看什么', '【事实】', '【推断】', '【未核实']) {
+  if (!texas.includes(heading)) {
+    console.error(`briefs/texas-180gw.html 缺少：${heading}`)
+    process.exit(1)
+  }
+}
+if (!texas.includes('180,072MW') || !texas.includes('72,776MW') || !texas.includes('<table') || !texas.includes('9,456MW')) {
+  console.error('briefs/texas-180gw.html 缺少原稿数字或表格')
+  process.exit(1)
+}
+if (!texas.includes('href="https://www.ercot.com/files/docs/2026/12/17/ERCOT_Batch_Zero_Verification_PUC_OM_2026-12-17.pdf"')) {
+  console.error('德州 180GW 页脚注链接不可点')
+  process.exit(1)
+}
+const texasAudio = resolve(dist, 'audio/texas-180gw.mp3')
+if (!existsSync(texasAudio) || statSync(texasAudio).size < 100000) {
+  console.error('音频文件缺失或过小：audio/texas-180gw.mp3')
+  process.exit(1)
+}
+if (!read('index.html').includes('/briefs/texas-180gw')) {
+  console.error('首页没有链到德州 180GW 这篇')
+  process.exit(1)
+}
+if (!read('categories/plastics/cases/texas-freeze-2021.html').includes('/briefs/texas-180gw')) {
+  console.error('得州寒潮案例没有链到德州 180GW 这篇')
+  process.exit(1)
+}
+if (!read('categories/electronics/cases/shortage-2021.html').includes('/briefs/texas-180gw')) {
+  console.error('缺芯案例没有链到德州 180GW 这篇')
   process.exit(1)
 }
 if (!read('categories/electronics/parts/memory.html').includes('/briefs/tglass')) {
