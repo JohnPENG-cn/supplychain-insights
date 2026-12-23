@@ -1,0 +1,21 @@
+{
+  "bbox": [
+    -96.09,
+    30.57,
+    -95.975,
+    30.64
+  ],
+  "shape_px": [
+    805,
+    1083
+  ],
+  "size_km": [
+    8.05,
+    10.83
+  ],
+  "total_cleared_acres": 1021.2,
+  "total_cleared_ha": 413.3,
+  "core_cleared_jul_acres": 122.8,
+  "core_cleared_dec_acres": 952.6,
+  "core_cleared_dec_ha": 385.5
+}

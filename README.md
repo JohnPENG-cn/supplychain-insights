@@ -42,6 +42,7 @@ npm run build
    - 产业链情报（按篇发布的公开信号，不是品类页）：`docs/briefs/`。栏目首页是 `index.md`。音频放在 `docs/public/audio/`，文章里写 `/audio/文件名.mp3`，由站点加上 `/supplychain-insights/`，不要写死域名。标题下面用 `ListenBar`，时长用稿子里的 `audio_duration`，不要改成另一套数字。文首引用 `@/snippets/brief-note.md`。
    - 太阳黑子和大豆（公开数据核对一个说法）：`docs/columns/sunspots-soy/`。栏目首页是 `index.md`，新文章要在首页「已经发布」里加一条。文首引用 `@/snippets/sunspots-soy-note.md`。图片、`data.csv` 和可重跑的 `analysis.py` 放在 `docs/public/columns/sunspots-soy/`，文章里写 `/columns/sunspots-soy/文件名`。自算的数标明「自算」。不写存储的合约价、现货价和涨跌幅。FAO 压缩包、NASS 的 PDF、PSD 的大表不要提交。
    - 厄尔尼诺和大豆（公开数据核对厄尔尼诺能预测大豆收成和价格吗）：`docs/columns/enso-soy/`。栏目首页是 `index.md`，新文章要在首页「已经发布」里加一条。文首引用 `@/snippets/enso-soy-note.md`。图片、`data.csv` 和可重跑的 `analysis.py` 放在 `docs/public/columns/enso-soy/`，文章里写 `/columns/enso-soy/文件名`。自算的数标明「自算」。不写存储的合约价、现货价和涨跌幅。FAO 压缩包、NASS 的 PDF、PSD 的大表不要提交。
+   - 另类数据分析（用施工、电量、设备价格、许可和卫星图核对工程进度）：`docs/columns/alt-data/`。栏目首页是 `index.md`，新文章要在首页「已经发布」里加一条。文首引用 `@/snippets/alt-data-note.md`。图片和可下载的 CSV / JSON 放在 `docs/public/columns/alt-data/`，文章里写 `/columns/alt-data/文件名`。自算的数标明「自算」。不写存储的合约价、现货价和涨跌幅。不要加「现场观察」。
 2. 新建文件，文件名用英文小写和短横线，例如 `safety-stock.md`。目录页用 `index.md`。
 3.    文首写清标签。电子类文章可以引用现成的说明：
 

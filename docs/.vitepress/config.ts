@@ -122,6 +122,11 @@ const ensoSoy = [
   { text: '厄尔尼诺能预测大豆收成和价格吗', link: '/columns/enso-soy/enso-vs-soy' }
 ]
 
+const altData = [
+  { text: '这一栏写什么', link: '/columns/alt-data/' },
+  { text: '数据中心和 Terafab：壳子与电', link: '/columns/alt-data/us-dc-terafab-physical-check' }
+]
+
 const companyLens = [
   { text: '这一栏写什么', link: '/columns/company-lens/' },
   { text: '美光：该不该签存储长协', link: '/columns/company-lens/micron-fy26q4' },
@@ -265,6 +270,11 @@ export default defineConfig({
         items: briefs
       },
       {
+        text: '另类数据分析',
+        link: '/columns/alt-data/',
+        items: altData
+      },
+      {
         text: '采购人视角读财报',
         link: '/columns/company-lens/',
         items: companyLens
@@ -313,6 +323,10 @@ export default defineConfig({
       {
         text: '产业链情报中心',
         items: briefs
+      },
+      {
+        text: '另类数据分析',
+        items: altData
       },
       {
         text: '采购人视角读财报',
