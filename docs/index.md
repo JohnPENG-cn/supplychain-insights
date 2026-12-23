@@ -40,7 +40,7 @@ features:
     link: /briefs/
     linkText: 看这一栏
   - title: 另类数据分析
-    details: 用施工、电量、设备价格、许可和卫星图，核对工程到底走到哪一层。第 1 期看全美数据中心和 Terafab。不构成投资建议。
+    details: 用施工、电量、海关、月营收、设备价格、许可和卫星图，核对工程和拉货到底走到哪一层。第 1 期看全美数据中心和 Terafab，第 2 期看光模块与高端 PCB。不构成投资建议。
     link: /columns/alt-data/
     linkText: 看这一栏
 ---
@@ -62,4 +62,4 @@ features:
 
 ## 建议从哪篇看
 
-忙的话，先看 [电子元器件这一类在说什么](/categories/electronics/)。想搞清货是从哪一层来的，看 [产业链一张图](/categories/electronics/chain-map)。手里正在涨价，看 [价格和交期为什么会变](/categories/electronics/price-and-leadtime) 和 [实战打法](/categories/electronics/playbook)。拿到一件新的缺货或跌价，先走 [产业链洞察](/methods/industry-chain-insight) 的八步，再对照 [历史案例](/categories/electronics/cases/) 末尾的复盘。想用海关、公告和许可看这一轮卡在哪一层，打开 [产业链情报中心](/briefs/)。最新一篇是 [德州 180GW：解冻只开了一半门](/briefs/texas-180gw)。想用施工、电量、许可和卫星图核对工程进度，打开 [另类数据分析](/columns/alt-data/)：第 1 期是 [全美数据中心和 Terafab](/columns/alt-data/us-dc-terafab-physical-check)。想用财报看周期，打开 [用财报看周期](/columns/cycle/)：半导体、被动元件、航运，以及[半导体拐点与资本周期](/columns/semi-turning/capital-cycle)、[存储周期](/columns/mem-cycle/twenty-years)。半导体那一篇的旧地址还在 [半导体周期](/columns/semi-cycle/)。想核对「太阳黑子能不能预测大豆收成」，打开 [太阳黑子和大豆](/columns/sunspots-soy/)。想核对「厄尔尼诺能预测大豆收成和价格吗」，打开 [厄尔尼诺和大豆](/columns/enso-soy/)。这两栏的当月读数在 [大豆周期信号](/dashboard/soy/)。
+忙的话，先看 [电子元器件这一类在说什么](/categories/electronics/)。想搞清货是从哪一层来的，看 [产业链一张图](/categories/electronics/chain-map)。手里正在涨价，看 [价格和交期为什么会变](/categories/electronics/price-and-leadtime) 和 [实战打法](/categories/electronics/playbook)。拿到一件新的缺货或跌价，先走 [产业链洞察](/methods/industry-chain-insight) 的八步，再对照 [历史案例](/categories/electronics/cases/) 末尾的复盘。想用海关、公告和许可看这一轮卡在哪一层，打开 [产业链情报中心](/briefs/)。最新一篇是 [德州 180GW：解冻只开了一半门](/briefs/texas-180gw)。想用施工、电量、海关、月营收、许可和卫星图核对工程和拉货进度，打开 [另类数据分析](/columns/alt-data/)：第 1 期是 [全美数据中心和 Terafab](/columns/alt-data/us-dc-terafab-physical-check)，第 2 期是 [光模块与高端 PCB](/columns/alt-data/optical-pcb-ai-demand-check)。想用财报看周期，打开 [用财报看周期](/columns/cycle/)：半导体、被动元件、航运，以及[半导体拐点与资本周期](/columns/semi-turning/capital-cycle)、[存储周期](/columns/mem-cycle/twenty-years)。半导体那一篇的旧地址还在 [半导体周期](/columns/semi-cycle/)。想核对「太阳黑子能不能预测大豆收成」，打开 [太阳黑子和大豆](/columns/sunspots-soy/)。想核对「厄尔尼诺能预测大豆收成和价格吗」，打开 [厄尔尼诺和大豆](/columns/enso-soy/)。这两栏的当月读数在 [大豆周期信号](/dashboard/soy/)。
