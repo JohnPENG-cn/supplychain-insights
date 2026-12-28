@@ -16,10 +16,10 @@
   },
   "meti": {
     "ok": true,
-    "fetchedAt": "2026-11-30",
-    "lastAttemptAt": "2026-11-30",
-    "dataThrough": "2026-10",
-    "staleAfter": "2027-01-19",
+    "fetchedAt": "2026-12-28",
+    "lastAttemptAt": "2026-12-28",
+    "dataThrough": "2026-11",
+    "staleAfter": "2027-02-16",
     "staleAfterDays": 50,
     "error": null
   }
