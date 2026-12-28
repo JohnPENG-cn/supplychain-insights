@@ -1470,7 +1470,16 @@ for (const text of [
   '/supplychain-insights/columns/alt-data/terafab_gibbons_creek_full_2026.webp',
   '/supplychain-insights/columns/alt-data/terafab_giga_texas_2026.webp',
   'https://www.census.gov/construction/c30/historical_data.html',
-  'https://www.eia.gov/electricity/monthly/'
+  'https://www.eia.gov/electricity/monthly/',
+  '补充：美国半导体设备进口',
+  '848620',
+  '+343.6%',
+  '+38.5%',
+  '−10.9%',
+  '+220.3%',
+  'https://comtradeplus.un.org/',
+  '/supplychain-insights/columns/alt-data/chart_hs848620_us_imports.png',
+  '/supplychain-insights/columns/alt-data/us_imports_848620_monthly.csv'
 ]) {
   if (!altDataArticle.includes(text)) {
     console.error(`另类数据分析第 1 期缺少：${text}`)
@@ -1487,6 +1496,14 @@ if (altDataArticle.includes('现场观察')) {
 }
 if (!read('columns/alt-data/index.html').includes('/columns/alt-data/us-dc-terafab-physical-check')) {
   console.error('另类数据分析栏目目录没有链到正文')
+  process.exit(1)
+}
+if (!read('columns/alt-data/index.html').includes('补充 2026-12-28')) {
+  console.error('另类数据分析栏目目录没有标明第 1 期补充')
+  process.exit(1)
+}
+if (read('columns/alt-data/index.html').includes('第 3 期')) {
+  console.error('另类数据分析栏目目录把补充写成了第 3 期')
   process.exit(1)
 }
 if (!read('columns/alt-data/index.html').includes('/columns/alt-data/optical-pcb-ai-demand-check')) {
@@ -1549,7 +1566,9 @@ for (const asset of [
   'columns/alt-data/us_imports_851762_monthly.csv',
   'columns/alt-data/us_imports_853400_monthly.csv',
   'columns/alt-data/us_imports_854149_monthly.csv',
-  'columns/alt-data/tw_supplychain_monthly_revenue.csv'
+  'columns/alt-data/tw_supplychain_monthly_revenue.csv',
+  'columns/alt-data/us_imports_848620_monthly.csv',
+  'columns/alt-data/chart_hs848620_us_imports.png'
 ]) {
   if (!existsSync(resolve(dist, asset))) {
     console.error(`另类数据分析专栏缺文件：${asset}`)
