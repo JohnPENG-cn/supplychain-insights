@@ -16,6 +16,7 @@ C30_CSV = HERE / "census_c30_monthly_saar.csv"
 EIA_CSV = HERE / "eia_commercial_sales_ytd_sep2026.csv"
 PPI_TR_CSV = HERE / "fred_ppi_transformers.csv"
 PPI_SW_CSV = HERE / "fred_ppi_switchgear.csv"
+HS848620_CSV = HERE / "us_imports_848620_monthly.csv"
 OUT = HERE
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -264,7 +265,56 @@ def chart_ppi() -> None:
     save(fig, "chart3_ppi_transformers_switchgear.png")
 
 
+def chart_hs848620() -> None:
+    dates, values = [], []
+    with open(HS848620_CSV, newline="") as fh:
+        for row in csv.DictReader(fh):
+            if row["partner_code"] != "0":
+                continue
+            dates.append(datetime.strptime(row["period"] + "-01", "%Y-%m-%d"))
+            values.append(float(row["value_usd"]) / 1_000_000)
+
+    fig, ax = plt.subplots(figsize=(11.2, 6.2))
+    ax.axvspan(datetime(2026, 8, 1), datetime(2026, 10, 31), color="#f3d7b0", alpha=0.45, zorder=0)
+    ax.plot(dates, values, color=TEAL, lw=2.4, marker="o", ms=4.5)
+    ax.set_ylabel("美国进口金额（百万美元）")
+    ax.set_xlabel("月份")
+    ax.set_ylim(0, 1800)
+    ax.yaxis.set_major_locator(MultipleLocator(200))
+    ax.set_title("美国半导体设备进口：2026 年 8 月起明显抬升（HS 848620）")
+    ax.annotate(
+        "2026-10  $1,558.7M",
+        xy=(dates[-1], values[-1]),
+        xytext=(-128, -28),
+        textcoords="offset points",
+        color=TEAL,
+        fontsize=8.5,
+        arrowprops={"arrowstyle": "-", "color": TEAL, "lw": 0.8},
+    )
+    ax.annotate(
+        "2025-10  $351.4M",
+        xy=(datetime(2025, 10, 1), 351.4),
+        xytext=(-28, -42),
+        textcoords="offset points",
+        color=SLATE,
+        fontsize=8.5,
+        arrowprops={"arrowstyle": "-", "color": SLATE, "lw": 0.8},
+    )
+    ax.xaxis.set_major_locator(mdates.MonthLocator(bymonth=[1, 4, 7, 10]))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m"))
+    fig.autofmt_xdate(rotation=0, ha="center")
+    fig.text(
+        0.01,
+        0.01,
+        "数据：UN Comtrade 美国 HS 848620 月度进口，partner = World。阴影为 2026 年 8–10 月。2026 年 11 月尚未公布。",
+        fontsize=8,
+        color="#66716f",
+    )
+    save(fig, "chart_hs848620_us_imports.png")
+
+
 if __name__ == "__main__":
     chart_c30()
     chart_eia()
     chart_ppi()
+    chart_hs848620()
