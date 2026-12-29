@@ -47,8 +47,11 @@ test('当前读数和报告里的灯一致', () => {
   assert.doesNotMatch(s1.notes.join('\n'), /4 到 5 个百分/)
   assert.match(s1.notes.join('\n'), /受惠於AI相關應用需求強勁/)
   const s3 = signal(result, 's3')
-  assert.match(s3.latest, /产量同比 \+11\.5%/)
-  assert.match(s3.latest, /单位产值同比 -7\.0%/)
+  assert.match(s3.latest, /产量同比 \+18\.8%/)
+  assert.match(s3.latest, /单位产值同比 -13\.4%/)
+  assert.equal(s3.asOf, '2026-11')
+  assert.equal(s3.volumeLight, 'red')
+  assert.equal(s3.priceLight, 'green')
   assert.equal(s3.charts.length, 2)
   assert.equal(signal(result, 's4').charts.length, 0)
   assert.match(result.overall.highEnd, /锁产能/)
@@ -208,8 +211,8 @@ test('补月份不会冲掉更新的申报，失败路径则完全不调用合�
 
   const source = baseInput().meti
   const originalQty = source.months.at(-1).quantity
-  const meti = applyMetiMonths(source, [{ month: '2026-10', quantity: 5, value: 6 }])
-  assert.equal(meti.months.at(-1).month, '2026-10')
+  const meti = applyMetiMonths(source, [{ month: '2026-11', quantity: 5, value: 6 }])
+  assert.equal(meti.months.at(-1).month, '2026-11')
   assert.equal(meti.months.at(-1).quantity, 5)
   assert.equal(source.months.at(-1).quantity, originalQty)
 })

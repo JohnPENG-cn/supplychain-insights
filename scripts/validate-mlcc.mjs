@@ -113,8 +113,8 @@ export function validateMlcc() {
   for (const [id, light] of Object.entries(expected)) {
     if (byId[id].light !== light) fail(`${id} 在 2026-10-21 应该是 ${light}，实际是 ${byId[id].light}`)
   }
-  if (byId.s3.volumeLight !== 'red' || byId.s3.priceLight !== 'yellow') {
-    fail(`S3 应为产量红、价格黄，实际 ${byId.s3.volumeLight}/${byId.s3.priceLight}`)
+  if (byId.s3.volumeLight !== 'red' || byId.s3.priceLight !== 'green') {
+    fail(`S3 应为产量红、价格绿，实际 ${byId.s3.volumeLight}/${byId.s3.priceLight}`)
   }
   if (!byId.s6.judgment) fail('S6 必须标成判断')
   if (byId.s6.triggers.filter((item) => item.hit).length !== 1) fail('S6 当前应只命中 1 条')

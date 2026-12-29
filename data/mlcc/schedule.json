@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-28",
   "items": [
     {
       "date": "2026-10-28",
@@ -191,12 +191,32 @@
     {
       "date": "2026-12-28",
       "text": "经产省公布生产动态统计 2026 年 11 月速报",
+      "status": "published",
+      "note": "08:50 日本时间。陶瓷电容数量 105,395,549 千个，金额 77,026 百万日元",
+      "links": [
+        {
+          "name": "经产省统计表一览",
+          "url": "https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/08_seidou.html"
+        },
+        {
+          "name": "11 月速报 Excel",
+          "url": "https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/resourceData/08_seidou/sokuho/h2daa202611s.xlsx"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "text": "经产省公布生产动态统计 2026 年 11 月确报",
       "status": "tentative",
-      "note": "预计。08:50 日本时间。统计公布日程把生产动态统计速报的下次公布日写在 12 月 28 日，对应 2026 年 11 月分",
+      "note": "预计。统计公布日程把生产动态统计确报的下次公布日写在 1 月 18 日，这一栏没有写时刻，也没有再标月份。11 月确报数字未发布",
       "links": [
         {
           "name": "经产省统计公布日程",
           "url": "https://www.meti.go.jp/statistics/toppage/kohyo.html"
+        },
+        {
+          "name": "经产省统计表一览",
+          "url": "https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/08_seidou.html"
         }
       ]
     },
